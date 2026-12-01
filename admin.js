@@ -1,0 +1,8 @@
+(() => {
+ const el=document.getElementById("adminStatus"),list=document.getElementById("adminPosts");
+ const ready=window.SUPABASE_URL?.startsWith("https://")&&window.SUPABASE_ANON_KEY?.length>20;
+ const db=ready&&window.supabase?window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY):null;
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function init(){if(!db){el.textContent="Chưa cấu hình Supabase. Hãy điền config.js và chạy schema.sql.";return;}const {data:{user}}=await db.auth.getUser();if(!user){el.innerHTML='Bạn cần <a href="index.html">đăng nhập</a> bằng tài khoản quản trị.';return;}const {data:profile}=await db.from("profiles").select("role").eq("id",user.id).single();if(profile?.role!=="admin"){el.textContent="Tài khoản hiện tại không có quyền Admin.";return;}el.textContent="Đã xác thực quyền quản trị.";const {data,error}=await db.from("posts").select("id,title,body,created_at,status").order("created_at",{ascending:false});if(error){el.textContent=error.message;return;}list.innerHTML=(data||[]).map(p=>`<article class="admin-item"><div><b>${esc(p.title)}</b><p>${esc(p.body).slice(0,180)}</p><small>${new Date(p.created_at).toLocaleString("vi-VN")} · ${esc(p.status)}</small></div><button class="btn btn-danger" data-id="${p.id}">Xóa bài</button></article>`).join("")||"Chưa có bài viết.";list.querySelectorAll("button").forEach(b=>b.onclick=async()=>{if(!confirm("Xóa bài viết này và dữ liệu ảnh/bình luận liên quan?"))return;const {error}=await db.from("posts").delete().eq("id",b.dataset.id);if(error)alert(error.message);else init();});}
+ init();
+})();

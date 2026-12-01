@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Website giới thiệu và cộng đồng Trường THPT Lê Duẩn.">
+  <title>THPT Lê Duẩn | Mái trường thanh xuân</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="crest">LĐ</span><span><b>THPT LÊ DUẨN</b><small>MÁI TRƯỜNG THANH XUÂN</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+  <nav id="nav">
+    <a href="#home">Trang chủ</a><a href="#about">Giới thiệu</a><a href="#activities">Hoạt động</a>
+    <a href="#gallery">Thư viện</a><a href="#community">Góc chia sẻ</a>
+  </nav>
+  <div class="auth-actions"><button class="btn btn-outline" id="loginBtn">Đăng nhập</button><button class="btn btn-primary" id="signupBtn">Tham gia</button><button class="btn btn-outline hidden" id="logoutBtn">Đăng xuất</button></div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <p class="eyebrow">NƠI LƯU GIỮ NHỮNG NĂM THÁNG ĐẸP NHẤT</p>
+    <h1>THPT LÊ DUẨN<br><em>Mái trường thanh xuân</em></h1>
+    <p>Kết nối học sinh, thầy cô và những người đã từng gắn bó với mái trường.</p>
+    <a class="btn btn-gold" href="#about">Khám phá ngôi trường <span>→</span></a>
+  </div>
+  <div class="hero-note">TRI THỨC · ƯỚC MƠ · TƯƠNG LAI</div>
+</section>
+
+<section class="intro section" id="about">
+  <div class="section-heading"><span class="eyebrow">VỀ NGÔI TRƯỜNG</span><h2>Ba năm – một miền ký ức</h2><p>Mỗi góc sân, lớp học và tiếng trống trường đều lưu giữ những câu chuyện đáng nhớ.</p></div>
+  <div class="intro-grid">
+    <div class="photo-card school-photo"><div class="photo-caption">Mái trường THPT Lê Duẩn</div></div>
+    <div class="intro-copy"><span class="tag">GIỚI THIỆU</span><h3>Hành trình vun đắp tri thức và nhân cách</h3>
+      <p>Đây là không gian giới thiệu về Trường THPT Lê Duẩn, nơi các thế hệ học sinh học tập, trưởng thành và lưu giữ những kỷ niệm tuổi học trò.</p>
+      <p>Thông tin về lịch sử hình thành, đội ngũ giáo viên, cơ sở vật chất và thành tích của trường sẽ được cập nhật sau khi nhà trường xác nhận nội dung chính thức.</p>
+      <a class="text-link" href="https://www.facebook.com/share/1FkQTgDVhs/" target="_blank" rel="noopener">Theo dõi fanpage trường ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="features section" id="activities">
+  <div class="section-heading"><span class="eyebrow">SẮC MÀU HỌC ĐƯỜNG</span><h2>Học tập & trải nghiệm</h2><p>Những hoạt động góp phần tạo nên một thanh xuân đáng nhớ.</p></div>
+  <div class="feature-grid">
+    <article class="feature"><div class="feature-icon">✦</div><h3>Phong trào học tập</h3><p>Thi đua học tốt, nghiên cứu, sáng tạo và chinh phục những mục tiêu mới.</p></article>
+    <article class="feature"><div class="feature-icon">♫</div><h3>Văn nghệ – sự kiện</h3><p>Những tiết mục, ngày hội và khoảnh khắc gắn kết thầy cô, học sinh.</p></article>
+    <article class="feature"><div class="feature-icon">⚽</div><h3>Thể thao – ngoại khóa</h3><p>Rèn luyện sức khỏe, tinh thần đồng đội và sự tự tin qua trải nghiệm.</p></article>
+  </div>
+</section>
+
+<section class="gallery section" id="gallery">
+  <div class="section-heading"><span class="eyebrow">KHOẢNH KHẮC</span><h2>Thư viện hình ảnh</h2><p>Hãy bổ sung ảnh thật của trường, thầy cô và các hoạt động tại đây.</p></div>
+  <div class="gallery-grid">
+    <div class="gallery-placeholder"><span>Ảnh cổng trường</span></div><div class="gallery-placeholder"><span>Ảnh sân trường</span></div><div class="gallery-placeholder"><span>Ảnh hoạt động</span></div>
+  </div>
+  <p class="hint">Các ô ảnh hiện là vị trí chờ. Vui lòng thay bằng ảnh được phép sử dụng do trường/học sinh cung cấp trước khi công bố.</p>
+</section>
+
+<section class="community section" id="community">
+  <div class="community-head"><div><span class="eyebrow">KẾT NỐI CỘNG ĐỒNG</span><h2>Góc chia sẻ</h2><p>Chia sẻ câu chuyện, hình ảnh và kỷ niệm của bạn.</p></div><button class="btn btn-primary" id="writePostBtn">＋ Viết bài</button></div>
+  <div id="feedNotice" class="notice">Đang kết nối dữ liệu cộng đồng…</div>
+  <div id="postComposer" class="panel hidden">
+    <h3>Bài viết mới</h3><input id="postTitle" maxlength="120" placeholder="Tiêu đề bài viết"><textarea id="postBody" maxlength="5000" placeholder="Bạn muốn chia sẻ điều gì?"></textarea>
+    <label class="upload-label">Đính kèm hình ảnh <input type="file" id="postImages" accept="image/*" multiple></label>
+    <div id="selectedFiles" class="hint"></div><div class="form-actions"><button class="btn btn-outline" id="cancelPost">Hủy</button><button class="btn btn-primary" id="publishPost">Đăng bài</button></div>
+  </div>
+  <div id="feed" class="feed-grid"></div>
+</section>
+</main>
+
+<footer><div class="footer-brand">THPT LÊ DUẨN</div><p>Mái trường thanh xuân – Nơi kết nối những thế hệ học trò.</p><div class="footer-links"><a href="https://maps.app.goo.gl/9FKym5Hc1sxAiub88" target="_blank" rel="noopener">Xem vị trí trường</a><a href="https://www.facebook.com/share/1FkQTgDVhs/" target="_blank" rel="noopener">Fanpage</a><a href="admin.html">Quản trị</a></div><small>Website cộng đồng độc lập; nội dung chính thức cần được nhà trường xác nhận.</small></footer>
+
+<div class="modal hidden" id="authModal"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><span class="eyebrow">CỘNG ĐỒNG THPT LÊ DUẨN</span><h2 id="authTitle">Đăng nhập</h2><form id="authForm"><input id="authEmail" type="email" required placeholder="Địa chỉ email"><input id="authPassword" type="password" required minlength="6" placeholder="Mật khẩu (ít nhất 6 ký tự)"><button class="btn btn-primary full" id="authSubmit">Đăng nhập</button></form><p class="hint" id="authSwitch">Chưa có tài khoản? <button class="inline-button" id="switchAuth">Đăng ký</button></p><p id="authMessage" class="form-message"></p></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
